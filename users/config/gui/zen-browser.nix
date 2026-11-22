@@ -59,6 +59,7 @@ in
                   "browser.shell.checkDefaultBrowser" = false;
                   "signon.rememberSignons" = false;
                   "devtools.toolbox.host" = "right";
+                  "extensions.autoDisableScopes" = 0;
                 };
                 extensions.packages = map (name: addons.${name}) browserCfg.extensions;
                 search = {

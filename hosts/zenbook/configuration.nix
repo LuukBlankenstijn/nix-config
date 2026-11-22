@@ -150,6 +150,7 @@
             "ublock-origin"
             "bitwarden"
             "multi-account-containers"
+            "vimium-c"
           ];
         };
         email.enable = true;

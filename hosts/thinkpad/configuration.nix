@@ -176,6 +176,7 @@
             "onepassword-password-manager"
             "multi-account-containers"
             "bitwarden"
+            "vimium-c"
           ];
         };
         bluetooth.enable = true;
