@@ -1,0 +1,18 @@
+id = "luuk/comma"
+name = "Comma"
+version = "1.0.0"
+plugin_api = 24
+author = "luuk"
+license = "MIT"
+icon = "package"
+description = "Search every binary in nixpkgs and run it through nix without installing it."
+tags = ["launcher", "nix"]
+dependencies = ["noctalia-comma"]
+
+[[launcher_provider]]
+id = "search"
+entry = "launcher.luau"
+prefix = ","
+glyph = "package"
+include_in_global_search = true
+debounce_ms = 120

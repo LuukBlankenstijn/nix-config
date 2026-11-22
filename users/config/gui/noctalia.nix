@@ -15,6 +15,10 @@ let
 
   claudebar = pkgs.callPackage ./_assets/claudebar.nix { };
 
+  noctaliaComma = pkgs.callPackage ./_assets/noctalia-comma {
+    nix-index = config.programs.nix-index.package;
+  };
+
   installed = pname: builtins.any (p: (p.pname or p.name or "") == pname) userCfg.extraPackages;
 
   dockPinned =
@@ -136,7 +140,10 @@ in
       };
 
       plugins = {
-        enabled = [ "luuk/claudebar" ];
+        enabled = [
+          "luuk/claudebar"
+          "luuk/comma"
+        ];
         auto_update = "none";
         source = [
           {
@@ -365,6 +372,7 @@ in
 
   home.packages = [
     claudebar
+    noctaliaComma
   ]
   ++ (with pkgs; [
     matugen
