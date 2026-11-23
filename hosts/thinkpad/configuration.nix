@@ -226,6 +226,8 @@
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
+  services.udev.packages = [ pkgs.picotool ];
+
   system.stateVersion = "25.11";
 
   networking.hostId = "8b7f06be";
