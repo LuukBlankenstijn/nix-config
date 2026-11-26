@@ -227,6 +227,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   services.udev.packages = [ pkgs.picotool ];
+  environment.systemPackages = [ pkgs.wireguard-tools ];
 
   system.stateVersion = "25.11";
 
