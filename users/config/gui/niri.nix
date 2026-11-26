@@ -235,8 +235,8 @@ in
       workspaceBinds
       (directional "Mod" {
         left = "focus-column-left";
-        down = "focus-window-down";
-        up = "focus-window-up";
+        down = "focus-window-or-workspace-down";
+        up = "focus-window-or-workspace-up";
         right = "focus-column-right";
       })
       (directional "Mod+Shift" {

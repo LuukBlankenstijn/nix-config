@@ -1,12 +1,9 @@
 {
   osConfig,
   lib,
-  pkgs,
   ...
 }:
 lib.mkIf osConfig.cfg.userConfig.shell.enable {
-  home.packages = [ pkgs.tirith ];
-
   programs = {
     zoxide = {
       enable = true;
@@ -116,7 +113,6 @@ lib.mkIf osConfig.cfg.userConfig.shell.enable {
       initContent = lib.mkMerge [
         (lib.mkBefore ''
           DISABLE_AUTO_UPDATE="true"
-          eval "$(${pkgs.tirith}/bin/tirith init --shell zsh)"
         '')
         ''
           command_not_found_handler() {
