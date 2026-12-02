@@ -12,8 +12,9 @@ let
     version = (lib.importJSON "${inputs.omp}/packages/coding-agent/package.json").version;
 
     src = pkgs.fetchurl {
+      name = "omp-linux-x64-${finalAttrs.version}";
       url = "https://github.com/can1357/oh-my-pi/releases/download/v${finalAttrs.version}/omp-linux-x64";
-      hash = "sha256-x8xcjVBQU8j/rxgEF+XVx4EjW52TbyhoEFYBURIBCb8=";
+      hash = "sha256-R1UGkSxZc5WM6vuMz7GlLvAgikbrN9r3S3Jtf6rQqcw=";
     };
 
     dontUnpack = true;
