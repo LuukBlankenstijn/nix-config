@@ -82,7 +82,7 @@
     };
 
     omp = {
-      url = "github:can1357/oh-my-pi/v19.0.0";
+      url = "github:can1357/oh-my-pi/v19.4.1";
     };
 
     agent-bridge = {

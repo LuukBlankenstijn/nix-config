@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   extraPackages = with pkgs; [
-    hadolint
     statix
     deadnix
   ];
@@ -9,7 +8,6 @@
   plugins.lint = {
     enable = true;
     lintersByFt = {
-      dockerfile = [ "hadolint" ];
       nix = [
         "statix"
         "deadnix"
