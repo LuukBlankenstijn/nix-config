@@ -15,7 +15,7 @@ let
     src = pkgs.fetchurl {
       name = "omp-linux-x64-${finalAttrs.version}";
       url = "https://github.com/can1357/oh-my-pi/releases/download/v${finalAttrs.version}/omp-linux-x64";
-      hash = "sha256-R1UGkSxZc5WM6vuMz7GlLvAgikbrN9r3S3Jtf6rQqcw=";
+      hash = "sha256-TdCplgbevbDMO/N0WD72hyFs+XeDfQbG08yZjOVQ+fY=";
     };
 
     dontUnpack = true;
@@ -27,7 +27,10 @@ let
       pkgs.makeWrapper
       pkgs.patchelf
     ];
-    buildInputs = [ pkgs.stdenv.cc.cc.lib ] ++ lib.optional (pkgs.stdenv.cc.cc ? libgcc) pkgs.stdenv.cc.cc.libgcc;
+    buildInputs = [
+      pkgs.stdenv.cc.cc.lib
+    ]
+    ++ lib.optional (pkgs.stdenv.cc.cc ? libgcc) pkgs.stdenv.cc.cc.libgcc;
 
     installPhase = ''
       runHook preInstall
