@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   osConfig,
@@ -62,6 +63,15 @@ let
     };
   });
   agentBridge = inputs.agent-bridge.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  agentBridgeSettings = {
+    ui = {
+      widget = "off";
+      keys = {
+        toggle = "alt+t";
+        board = "alt+shift+t";
+      };
+    };
+  };
   hasDefaultRole = ompCfg.modelRoles ? default;
 in
 {
@@ -76,6 +86,16 @@ in
     ];
 
     home.packages = [ agentBridge ];
+
+    home.activation.agentBridgeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      bridgeConfig="${config.xdg.dataHome}/agent-bridge/identity/config.json"
+      if [[ -f $bridgeConfig && ! -v DRY_RUN ]]; then
+        bridgeConfigTmp=$(mktemp "$bridgeConfig.XXXXXX")
+        ${lib.getExe pkgs.jq} --argjson settings ${lib.escapeShellArg (builtins.toJSON agentBridgeSettings)} \
+          '. * $settings' "$bridgeConfig" > "$bridgeConfigTmp"
+        mv "$bridgeConfigTmp" "$bridgeConfig"
+      fi
+    '';
 
     home.file.".omp/agent/.mcp.json".text = builtins.toJSON {
       mcpServers.agent-bridge = {

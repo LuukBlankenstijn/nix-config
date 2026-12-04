@@ -7,15 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227025,
-        "narHash": "sha256-EYR/UGWiLJXfmi3kIaPERmsqpaNlr3JaAEJpPsjoGgw=",
+        "lastModified": 1796391451,
+        "narHash": "sha256-/UFuVEKTDFI2bpBEtQncFV/qzbLRAX4Ar4JXJV7KldY=",
         "owner": "LuukBlankenstijn",
         "repo": "agent-bridge",
-        "rev": "c7d7bbfcb4432c53db2d35e82f0b943409dab798",
+        "rev": "875d875b49d8b24e466b9fdda86e8c5433285413",
         "type": "github"
       },
       "original": {
         "owner": "LuukBlankenstijn",
+        "ref": "v0.7.2",
         "repo": "agent-bridge",
         "type": "github"
       }

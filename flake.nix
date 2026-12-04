@@ -86,7 +86,7 @@
     };
 
     agent-bridge = {
-      url = "github:LuukBlankenstijn/agent-bridge";
+      url = "github:LuukBlankenstijn/agent-bridge/v0.7.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
