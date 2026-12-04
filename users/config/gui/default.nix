@@ -25,6 +25,7 @@ in
     ./touchscreen.nix
     ./waybar.nix
     ./winapps.nix
+    ./zellij.nix
     ./zen-browser.nix
   ]
   ++ lib.optionals niri.enable ([ ./niri.nix ] ++ lib.optional niri.noctalia.enable ./noctalia.nix);
