@@ -48,14 +48,19 @@ local function render()
     return
   end
 
-  panel.render(ui.column({ gap = 14, padding = 16 }, {
+  local rows = {
     ui.row({ gap = 8, align = "center" }, {
       ui.glyph({ name = data.stale and "clock-pause" or "brain", size = 18 }),
       ui.label({ text = data.plan, fontWeight = "bold" }),
     }),
     ui.separator({}),
-    meter("Session", data.sessionPct, data.sessionElapsed, data.sessionReset),
-    meter("Weekly", data.weeklyPct, data.weeklyElapsed, data.weeklyReset),
+  }
+  if data.sessionLimited then
+    table.insert(rows, meter("Session", data.sessionPct, data.sessionElapsed, data.sessionReset))
+  end
+  table.insert(rows, meter("Weekly", data.weeklyPct, data.weeklyElapsed, data.weeklyReset))
+  table.insert(
+    rows,
     ui.row({ gap = 8, align = "center" }, {
       ui.label({
         text = data.stale and "Showing cached data" or "",
@@ -64,8 +69,10 @@ local function render()
       }),
       ui.spacer({ flexGrow = 1 }),
       ui.button({ text = "Refresh", variant = "outline", controlSize = "sm", onClick = "onRefresh" }),
-    }),
-  }))
+    })
+  )
+
+  panel.render(ui.column({ gap = 14, padding = 16 }, rows))
 end
 
 local function load()

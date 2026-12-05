@@ -13,6 +13,13 @@ let
 
   pluginDir = ./_assets/noctalia-plugins;
 
+  communityPlugins = pkgs.fetchFromGitHub {
+    owner = "noctalia-dev";
+    repo = "community-plugins";
+    rev = "875b56073155f2c858d394210228cffca855f744";
+    hash = "sha256-DVmwaWXecrkwGdfDLpTPko/fnYC/xvYrOz4XRkcFVF4=";
+  };
+
   claudebar = pkgs.callPackage ./_assets/claudebar.nix { };
 
   noctaliaComma = pkgs.callPackage ./_assets/noctalia-comma {
@@ -143,6 +150,7 @@ in
         enabled = [
           "luuk/claudebar"
           "luuk/comma"
+          "nightwatch75/todo"
         ];
         auto_update = "none";
         source = [
@@ -152,14 +160,27 @@ in
             location = "${pluginDir}";
             enabled = true;
           }
+          {
+            name = "community";
+            kind = "path";
+            location = "${communityPlugins}";
+            enabled = true;
+          }
         ];
       };
 
       widget.claude_usage.type = "luuk/claudebar:bar";
+      widget.todo.type = "nightwatch75/todo:todo";
 
       bar.main = {
         auto_hide = false;
         reserve_space = true;
+        start = [
+          "launcher"
+          "wallpaper"
+          "workspaces"
+          "todo"
+        ];
         end = [
           "claude_usage"
           "tray"
@@ -290,6 +311,18 @@ in
       ]
       // {
         key = "X";
+      };
+    todoPanel =
+      msg [
+        "panel-toggle"
+        "nightwatch75/todo:panel"
+      ]
+      // {
+        key = "T";
+        mods = [
+          "mod"
+          "shift"
+        ];
       };
     wallpaperPicker =
       msg [

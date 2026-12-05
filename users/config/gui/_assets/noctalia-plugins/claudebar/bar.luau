@@ -11,20 +11,17 @@ function onUsage(data, message)
     return
   end
 
+  local weekly = "Weekly " .. data.weeklyPct .. "% · resets in " .. data.weeklyReset
+  local session = "Session " .. data.sessionPct .. "% · resets in " .. data.sessionReset
+
   barWidget.setGlyph(data.stale and "clock-pause" or "brain")
-  barWidget.setText(data.sessionPct .. "% · " .. data.sessionReset)
-  barWidget.setTooltip(
-    data.plan
-      .. "\nSession "
-      .. data.sessionPct
-      .. "% · resets in "
-      .. data.sessionReset
-      .. "\nWeekly "
-      .. data.weeklyPct
-      .. "% · resets in "
-      .. data.weeklyReset
-      .. (data.stale and STALE_NOTE or "")
-  )
+  if data.sessionLimited then
+    barWidget.setText(data.sessionPct .. "% · " .. data.sessionReset)
+    barWidget.setTooltip(data.plan .. "\n" .. session .. "\n" .. weekly .. (data.stale and STALE_NOTE or ""))
+  else
+    barWidget.setText(data.weeklyPct .. "% · " .. data.weeklyReset)
+    barWidget.setTooltip(data.plan .. "\n" .. weekly .. (data.stale and STALE_NOTE or ""))
+  end
 end
 
 function update()

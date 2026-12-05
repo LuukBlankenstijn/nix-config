@@ -49,6 +49,7 @@ function M.fetch(callback)
     callback({
       plan = fields[1],
       sessionPct = tonumber(fields[2]) or 0,
+      sessionLimited = fields[3] ~= "now" and fields[3] ~= "—",
       sessionReset = fields[3],
       sessionElapsed = tonumber(fields[4]) or 0,
       weeklyPct = tonumber(fields[5]) or 0,
