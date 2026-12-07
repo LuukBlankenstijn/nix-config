@@ -192,6 +192,12 @@
         remmina
         bitwarden-desktop
         mattermost-desktop
+        (symlinkJoin {
+          name = "element-desktop";
+          paths = [ element-desktop ];
+          nativeBuildInputs = [ makeWrapper ];
+          postBuild = "wrapProgram $out/bin/element-desktop --add-flags --password-store=gnome-libsecret";
+        })
         (callPackage ../../pkgs/elegoo-slicer.nix { })
       ];
 
