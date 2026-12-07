@@ -181,6 +181,7 @@
         };
         bluetooth.enable = true;
         claudeDesktop.enable = true;
+        element.enable = true;
       };
 
       git = {

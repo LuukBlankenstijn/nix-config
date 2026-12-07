@@ -7,6 +7,7 @@ in
     ./claude-desktop.nix
     ./cursor.nix
     ./default-apps.nix
+    ./element.nix
     ./ghostty.nix
     ./hypridle.nix
     ./hyprland.nix
