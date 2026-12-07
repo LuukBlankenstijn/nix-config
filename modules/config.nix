@@ -23,6 +23,16 @@ in
 
     gpg.enable = mkEnableOption "gpg key agent";
 
+    nh = {
+      enable = mkEnableOption "nh, the nix helper CLI, with its periodic garbage collection replacing nix.gc";
+      flake = mkOption {
+        type = types.str;
+        default = "/home/${config.cfg.user}/nix-config";
+        defaultText = lib.literalExpression "\"/home/\${config.cfg.user}/nix-config\"";
+        description = "Path to the flake nh builds from.";
+      };
+    };
+
     deviceCert = {
       enable = mkEnableOption "this device's mTLS client certificate, issued and renewed by an OpenBao agent via AppRole";
       address = mkOption {

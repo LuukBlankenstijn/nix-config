@@ -13,5 +13,6 @@
     ./users/luuk/desktop.nix
     ./storage/zfs.nix
     ./gpg.nix
+    ./nh.nix
   ];
 }

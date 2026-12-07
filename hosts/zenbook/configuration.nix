@@ -6,6 +6,7 @@
   ];
 
   cfg = {
+    nh.enable = true;
     impermanence.enable = true;
     desktop = {
       enable = true;

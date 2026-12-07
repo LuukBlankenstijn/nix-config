@@ -32,7 +32,7 @@
     };
 
     gc = {
-      automatic = true;
+      automatic = !config.cfg.nh.enable;
       dates = "weekly";
       options = "--delete-older-than 30d";
     };

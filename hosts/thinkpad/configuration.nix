@@ -9,6 +9,7 @@
     impermanence.enable = false;
     secrets.file = ../../secrets/thinkpad.yaml;
     gpg.enable = true;
+    nh.enable = true;
     deviceCert.enable = true;
     services.alloy.enable = true;
     desktop = {
