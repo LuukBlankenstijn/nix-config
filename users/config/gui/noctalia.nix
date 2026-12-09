@@ -314,7 +314,7 @@ in
         "luuk/memo:panel"
       ]
       // {
-        key = "T";
+        key = "N";
         mods = [
           "mod"
           "shift"
