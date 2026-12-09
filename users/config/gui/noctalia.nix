@@ -15,12 +15,6 @@ let
 
   pluginDir = ./_assets/noctalia-plugins;
 
-  communityPlugins = pkgs.fetchFromGitHub {
-    owner = "noctalia-dev";
-    repo = "community-plugins";
-    rev = "875b56073155f2c858d394210228cffca855f744";
-    hash = "sha256-DVmwaWXecrkwGdfDLpTPko/fnYC/xvYrOz4XRkcFVF4=";
-  };
 
   claudebar = pkgs.callPackage ./_assets/claudebar.nix { };
 
@@ -152,7 +146,6 @@ in
         enabled = [
           "luuk/claudebar"
           "luuk/comma"
-          "nightwatch75/todo"
         ]
         ++ lib.optional memo "luuk/memo";
         auto_update = "none";
@@ -161,12 +154,6 @@ in
             name = "local";
             kind = "path";
             location = "${pluginDir}";
-            enabled = true;
-          }
-          {
-            name = "community";
-            kind = "path";
-            location = "${communityPlugins}";
             enabled = true;
           }
         ]
@@ -179,7 +166,6 @@ in
       };
 
       widget.claude_usage.type = "luuk/claudebar:bar";
-      widget.todo.type = "nightwatch75/todo:todo";
       widget.memo = lib.mkIf memo { type = "luuk/memo:memo"; };
 
       bar.main = {
@@ -189,7 +175,6 @@ in
           "launcher"
           "wallpaper"
           "workspaces"
-          "todo"
         ]
         ++ lib.optional memo "memo";
         end = [
@@ -323,29 +308,14 @@ in
       // {
         key = "X";
       };
-    todoPanel =
-      msg [
-        "panel-toggle"
-        "nightwatch75/todo:panel"
-      ]
-      // {
-        key = "T";
-        mods = [
-          "mod"
-          "shift"
-        ];
-      };
     memoPanel = lib.mkIf memo (
       msg [
         "panel-toggle"
         "luuk/memo:panel"
       ]
       // {
-        key = "N";
-        mods = [
-          "mod"
-          "shift"
-        ];
+        key = "T";
+        mods = [ "mod" ];
       }
     );
     wallpaperPicker =

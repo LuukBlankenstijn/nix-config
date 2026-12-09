@@ -271,7 +271,6 @@ in
         "Mod+Shift+F" = act "fullscreen-window";
         "Mod+Ctrl+F" = act "expand-column-to-available-width";
         "Mod+Ctrl+Shift+F" = act "maximize-window-to-edges";
-        "Mod+T" = act "toggle-column-tabbed-display";
         "Mod+O" = act "toggle-overview";
 
         "Mod+Shift+B" = {
