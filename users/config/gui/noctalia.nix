@@ -335,6 +335,19 @@ in
           "shift"
         ];
       };
+    memoPanel = lib.mkIf memo (
+      msg [
+        "panel-toggle"
+        "luuk/memo:panel"
+      ]
+      // {
+        key = "N";
+        mods = [
+          "mod"
+          "shift"
+        ];
+      }
+    );
     wallpaperPicker =
       msg [
         "panel-toggle"
