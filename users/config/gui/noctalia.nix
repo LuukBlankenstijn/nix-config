@@ -315,7 +315,10 @@ in
       ]
       // {
         key = "T";
-        mods = [ "mod" ];
+        mods = [
+          "mod"
+          "shift"
+        ];
       }
     );
     wallpaperPicker =
