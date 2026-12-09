@@ -104,6 +104,7 @@ in
       };
       audio.enable = mkEnableOption "audio stack (PipeWire, ALSA, PulseAudio compat)";
       printing.enable = mkEnableOption "printing (CUPS, with Avahi for network printer discovery)";
+      displaylink.enable = mkEnableOption "DisplayLink USB docks and adapters (evdi + DisplayLinkManager)";
       hardware.enable = mkEnableOption "desktop hardware support (firmware, GPU drivers)";
       niri.enable = mkEnableOption "niri scrolling-tiling compositor as a second session (per-user config lives under users.<name>.desktop.niri)";
 

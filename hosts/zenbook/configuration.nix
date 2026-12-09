@@ -16,6 +16,7 @@
       audio.enable = true;
       printing.enable = true;
       hardware.enable = true;
+      displaylink.enable = true;
     };
 
     deviceCert.enable = true;

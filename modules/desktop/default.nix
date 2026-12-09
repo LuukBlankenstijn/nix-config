@@ -11,6 +11,7 @@
     ./bluetooth.nix
     ./power-management.nix
     ./printing.nix
+    ./displaylink.nix
     ./virtualisation.nix
     ./services.nix
     ./shell.nix
