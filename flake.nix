@@ -101,10 +101,7 @@
 
     memo = {
       url = "github:LuukBlankenstijn/memo";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        home-manager.follows = "home-manager";
-      };
+      inputs.home-manager.follows = "home-manager";
     };
   };
 

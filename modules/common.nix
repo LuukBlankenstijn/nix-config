@@ -25,9 +25,13 @@
         "nix-command"
         "flakes"
       ];
-      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-substituters = [
+        "https://noctalia.cachix.org"
+        "https://cache.luukblankenstijn.nl"
+      ];
       extra-trusted-public-keys = [
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "cache.luukblankenstijn.nl-1:kXSUjBK7KWqn9l5VKlAiHXA0t+Xq+D9XeqxXkgFAQfk="
       ];
     };
 
