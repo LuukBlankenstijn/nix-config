@@ -343,7 +343,9 @@ in
         scrapeTargets = mkOption {
           type = types.attrsOf types.str;
           default = { };
-          example = { comin = "127.0.0.1:4243"; };
+          example = {
+            comin = "127.0.0.1:4243";
+          };
           description = "Extra Prometheus endpoints on this host to scrape, keyed by job name, as `host:port` serving `/metrics`.";
         };
       };
@@ -547,6 +549,7 @@ in
               };
               pi.enable = mkEnableOption "pi (terminal coding agent)";
               opencode.enable = mkEnableOption "OpenCode (terminal coding agent)";
+              memo.enable = mkEnableOption "memo (todos and notes synced through Syncthing, authenticated with cfg.deviceCert)";
               shell.enable = mkEnableOption "zsh shell configuration";
               clipboard = {
                 enable = mkEnableOption "clipboard tools (wl-clipboard, xclip, osc52)";

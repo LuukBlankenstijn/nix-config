@@ -12,5 +12,6 @@
     ./omp.nix
     ./pi.nix
     ./opencode.nix
+    ./memo.nix
   ];
 }

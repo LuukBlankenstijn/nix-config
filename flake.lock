@@ -424,6 +424,30 @@
         "type": "github"
       }
     },
+    "memo": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1796830709,
+        "narHash": "sha256-A/cXz5uapG95a6P5h5IIWnP+SxuJfqR8KkRM3p5y0ms=",
+        "owner": "LuukBlankenstijn",
+        "repo": "memo",
+        "rev": "980d16bc1f8ce3228b96e7d2fa1c42ed854fc990",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LuukBlankenstijn",
+        "repo": "memo",
+        "type": "github"
+      }
+    },
     "neovim": {
       "inputs": {
         "nixpkgs": "nixpkgs_3",
@@ -777,7 +801,7 @@
         "nix-bun": "nix-bun",
         "nixpkgs": "nixpkgs_7",
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64",
-        "rust-overlay": "rust-overlay"
+        "rust-overlay": "rust-overlay_2"
       },
       "locked": {
         "lastModified": 1796409728,
@@ -846,6 +870,7 @@
         "home-manager": "home-manager",
         "hyprshell": "hyprshell",
         "impermanence": "impermanence",
+        "memo": "memo",
         "neovim": "neovim",
         "niri": "niri",
         "nix-index-database": "nix-index-database",
@@ -862,6 +887,27 @@
       }
     },
     "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "memo",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796734815,
+        "narHash": "sha256-16u9PWMkrOfMsOO8p2urejRYNYy7N71Dotu7C5t1x08=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "00937cecb042acd8f76a06824f4af5c2fad1b043",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "omp",

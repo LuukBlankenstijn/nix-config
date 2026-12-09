@@ -8,6 +8,8 @@
 }:
 let
   userCfg = osConfig.cfg.userConfig;
+  memo = userCfg.memo.enable;
+  memoPlugin = inputs.memo.packages.${pkgs.stdenv.hostPlatform.system}.noctalia-plugin;
 
   zenTemplate = ./_assets/noctalia-templates/zen-browser;
 
@@ -151,7 +153,8 @@ in
           "luuk/claudebar"
           "luuk/comma"
           "nightwatch75/todo"
-        ];
+        ]
+        ++ lib.optional memo "luuk/memo";
         auto_update = "none";
         source = [
           {
@@ -166,11 +169,18 @@ in
             location = "${communityPlugins}";
             enabled = true;
           }
-        ];
+        ]
+        ++ lib.optional memo {
+          name = "memo";
+          kind = "path";
+          location = "${memoPlugin}";
+          enabled = true;
+        };
       };
 
       widget.claude_usage.type = "luuk/claudebar:bar";
       widget.todo.type = "nightwatch75/todo:todo";
+      widget.memo = lib.mkIf memo { type = "luuk/memo:memo"; };
 
       bar.main = {
         auto_hide = false;
@@ -180,7 +190,8 @@ in
           "wallpaper"
           "workspaces"
           "todo"
-        ];
+        ]
+        ++ lib.optional memo "memo";
         end = [
           "claude_usage"
           "tray"

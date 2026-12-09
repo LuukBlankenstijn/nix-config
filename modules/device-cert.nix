@@ -11,15 +11,17 @@ let
     "openbao/role_id"
     "openbao/secret_id"
   ];
-  browserUsers = lib.filterAttrs (
-    _: u: u.desktop.enable && u.desktop.browser.enable && u.desktop.browser.deviceCert.enable
+  certUsers = lib.filterAttrs (
+    _: u:
+    u.memo.enable
+    || (u.desktop.enable && u.desktop.browser.enable && u.desktop.browser.deviceCert.enable)
   ) config.cfg.users;
 in
 {
   config = lib.mkIf cfg.enable {
     users.groups.${cfg.group} = { };
 
-    users.users = lib.mapAttrs (_: _: { extraGroups = [ cfg.group ]; }) browserUsers;
+    users.users = lib.mapAttrs (_: _: { extraGroups = [ cfg.group ]; }) certUsers;
 
     systemd.tmpfiles.rules = [ "d ${builtins.dirOf cfg.certFile} 0750 root ${cfg.group} -" ];
 
