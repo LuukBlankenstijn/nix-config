@@ -166,13 +166,7 @@
       git.enable = true;
       neovim.enable = true;
       rbw.enable = true;
-      omp = {
-        enable = true;
-        modelRoles = {
-          default = "anthropic/claude-opus-5.5";
-          advisor = "anthropic/claude-opus-5.5";
-        };
-      };
+      omp.enable = true;
       pi.enable = true;
       opencode.enable = true;
       memo.enable = true;

@@ -190,13 +190,7 @@
         dirSettings."gitdir:~/code/".user.email = "luuk@dutchcodingcompany.com";
       };
       neovim.enable = true;
-      omp = {
-        enable = true;
-        modelRoles = {
-          default = "anthropic/claude-opus-5.5";
-          advisor = "anthropic/claude-opus-5.5";
-        };
-      };
+      omp.enable = true;
       pi.enable = true;
       opencode.enable = true;
       shell.enable = true;

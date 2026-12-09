@@ -75,19 +75,33 @@ let
       };
     };
   };
-  hasDefaultRole = ompCfg.modelRoles ? default;
+  ompSettings = (pkgs.formats.yaml { }).generate "omp-config.yml" (
+    lib.recursiveUpdate {
+      defaultThinkingLevel = "auto";
+      hideThinkingBlock = true;
+      steeringMode = "all";
+      interruptMode = "immediate";
+      memory.backend = "mnemopi";
+      edit.mode = "hashline";
+      checkpoint.enabled = true;
+      github.enabled = true;
+      secrets.enabled = true;
+      advisor = {
+        enabled = true;
+        syncBacklog = "off";
+      };
+      bash.autoBackground.enabled = true;
+      task.agentAdvisor.task = "on";
+      composer.shape = "borderless";
+      dev.autoqaConsent = "granted";
+      extensions = [ "${agentBridge}/lib/agent-bridge/dist/src/omp-extension.js" ];
+    } ompCfg.extraSettings
+  );
 in
 {
   imports = [ inputs.omp.homeManagerModules.default ];
 
   config = lib.mkIf ompCfg.enable {
-    assertions = [
-      {
-        assertion = hasDefaultRole;
-        message = "cfg.users.${osConfig.cfg.user}.omp.modelRoles needs a default role";
-      }
-    ];
-
     home.packages = [ agentBridge ];
 
     home.activation.agentBridgeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -97,6 +111,18 @@ in
         ${lib.getExe pkgs.jq} --argjson settings ${lib.escapeShellArg (builtins.toJSON agentBridgeSettings)} \
           '. * $settings' "$bridgeConfig" > "$bridgeConfigTmp"
         mv "$bridgeConfigTmp" "$bridgeConfig"
+      fi
+    '';
+
+    home.activation.ompSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      ompConfig="$HOME/.omp/agent/config.yml"
+      if [[ ! -v DRY_RUN ]]; then
+        mkdir -p "$(dirname "$ompConfig")"
+        touch "$ompConfig"
+        ompConfigTmp=$(mktemp "$ompConfig.XXXXXX")
+        ${lib.getExe pkgs.yq-go} eval-all '. as $f ireduce ({}; . * $f)' "$ompConfig" ${ompSettings} > "$ompConfigTmp"
+        chmod 600 "$ompConfigTmp"
+        mv "$ompConfigTmp" "$ompConfig"
       fi
     '';
 
@@ -111,29 +137,6 @@ in
     programs.omp = {
       enable = true;
       package = omp;
-
-      settings = lib.recursiveUpdate {
-        setupVersion = 2;
-        modelRoles = ompCfg.modelRoles;
-        defaultThinkingLevel = "auto";
-        hideThinkingBlock = true;
-        steeringMode = "all";
-        interruptMode = "immediate";
-        memory.backend = "mnemopi";
-        edit.mode = "hashline";
-        checkpoint.enabled = true;
-        github.enabled = true;
-        secrets.enabled = true;
-        advisor = {
-          enabled = true;
-          syncBacklog = "off";
-        };
-        bash.autoBackground.enabled = true;
-        task.agentAdvisor.task = "on";
-        composer.shape = "borderless";
-        dev.autoqaConsent = "granted";
-        extensions = [ "${agentBridge}/lib/agent-bridge/dist/src/omp-extension.js" ];
-      } ompCfg.extraSettings;
     };
   };
 }
