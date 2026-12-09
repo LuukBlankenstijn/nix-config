@@ -247,8 +247,8 @@ in
       })
       (directional "Mod+Ctrl" {
         left = "focus-monitor-left";
-        down = "focus-workspace-down";
-        up = "focus-workspace-up";
+        down = "focus-monitor-down";
+        up = "focus-monitor-up";
         right = "focus-monitor-right";
       })
       (directional "Mod+Ctrl+Shift" {
