@@ -199,6 +199,7 @@
       };
       pi.enable = true;
       opencode.enable = true;
+      memo.enable = true;
       shell.enable = true;
       clipboard = {
         enable = true;
