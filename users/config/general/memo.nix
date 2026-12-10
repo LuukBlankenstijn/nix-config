@@ -26,6 +26,7 @@ in
       clientCert = {
         inherit (deviceCert) certFile keyFile;
       };
+      desktop.enable = osConfig.cfg.userConfig.desktop.enable;
     };
   };
 }

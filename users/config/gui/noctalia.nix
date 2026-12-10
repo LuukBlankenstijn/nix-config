@@ -215,17 +215,25 @@ in
             "gtk4"
           ];
 
-          user.zen_browser_chrome = {
-            input_path = "${zenTemplate}/zen-userChrome.css";
-            output_path = "${config.xdg.cacheHome}/noctalia/zen-browser/zen-userChrome.css";
-            post_hook = "bash ${zenTemplate}/apply.sh";
-            hook_async = false;
-          };
-          user.zen_browser_content = {
-            input_path = "${zenTemplate}/zen-userContent.css";
-            output_path = "${config.xdg.cacheHome}/noctalia/zen-browser/zen-userContent.css";
-            post_hook = "bash ${zenTemplate}/apply.sh";
-            hook_async = false;
+          user = {
+            zen_browser_chrome = {
+              input_path = "${zenTemplate}/zen-userChrome.css";
+              output_path = "${config.xdg.cacheHome}/noctalia/zen-browser/zen-userChrome.css";
+              post_hook = "bash ${zenTemplate}/apply.sh";
+              hook_async = false;
+            };
+            zen_browser_content = {
+              input_path = "${zenTemplate}/zen-userContent.css";
+              output_path = "${config.xdg.cacheHome}/noctalia/zen-browser/zen-userContent.css";
+              post_hook = "bash ${zenTemplate}/apply.sh";
+              hook_async = false;
+            };
+          }
+          // lib.optionalAttrs memo {
+            memo_colors = {
+              input_path = "${./_assets/noctalia-templates/memo/colors.toml}";
+              output_path = "${config.xdg.configHome}/memo/colors.toml";
+            };
           };
         };
       };
