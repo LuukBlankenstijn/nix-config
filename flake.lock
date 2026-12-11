@@ -433,11 +433,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796911125,
-        "narHash": "sha256-7apr62hdFL3yIqyuPJ7xIv/ToSktGK9eLQc15KfXwas=",
+        "lastModified": 1796984750,
+        "narHash": "sha256-aF5v6+4H0Fw/PJuOUy60psaNI12dg4PoFj5A2mSsUiQ=",
         "owner": "LuukBlankenstijn",
         "repo": "memo",
-        "rev": "08945584a1aa768783303eede235ad4460c98bdc",
+        "rev": "1899556b42116aad2274b12a1141e3730ba6b535",
         "type": "github"
       },
       "original": {
