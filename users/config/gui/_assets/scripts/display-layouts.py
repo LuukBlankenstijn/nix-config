@@ -74,7 +74,7 @@ def saved_file(name):
 
 
 def reload():
-    run(SYSTEMCTL, "--user", "reload", "shikane.service")
+    run(SYSTEMCTL, "--user", "try-reload-or-restart", "shikane.service")
 
 
 def assemble():
@@ -106,7 +106,6 @@ def apply(name):
         raise Fail(f"No layout named {name}")
     if displays(current()) not in map(displays, candidates):
         raise Fail(f"{name} doesn't match the connected displays")
-    # shikanectl exits 0 on errors, and a failed switch leaves the daemon restricted to that name.
     r = subprocess.run([SHIKANECTL, "switch", name], capture_output=True, text=True)
     if r.returncode or "ERROR" in r.stderr:
         reload()
