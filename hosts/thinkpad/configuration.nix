@@ -88,10 +88,6 @@
                 height = 2160;
               };
               scale = 1.25;
-              position = {
-                x = 3307;
-                y = 1662;
-              };
             };
             "LG Electronics LG HDR 4K 0x00016811" = {
               mode = {
@@ -100,10 +96,6 @@
               };
               scale = 1.5;
               transform.rotation = 270;
-              position = {
-                x = 6379;
-                y = 830;
-              };
             };
             "eDP-1" = {
               mode = {
@@ -112,10 +104,6 @@
                 refresh = 60.0;
               };
               scale = 2.0;
-              position = {
-                x = 3898;
-                y = 3390;
-              };
             };
           };
         };
