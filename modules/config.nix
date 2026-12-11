@@ -391,6 +391,8 @@ in
                   description = "Wallpaper used by the display manager, hyprpaper, and (by default) hyprlock.";
                 };
 
+                displays.enable = mkEnableOption "display layouts saved on disk under ~/.local/state/shikane/profiles, applied by shikane on hotplug and managed with `display-layouts`";
+
                 hyprland = {
                   enable = mkEnableOption "Hyprland window manager";
                   idle.enable = mkEnableOption "hypridle (auto screen dim / lock / suspend)";
@@ -406,24 +408,6 @@ in
                   paper.enable = mkEnableOption "hyprpaper (wallpaper daemon)";
                   shell.enable = mkEnableOption "hyprshell (window overview / switcher)";
                   picker.enable = mkEnableOption "hyprpicker (screen colour picker)";
-                  displays = {
-                    enable = mkEnableOption "monitor layout management (shikane auto-profiles + wdisplays GUI)";
-                    profiles = mkOption {
-                      type = types.listOf types.attrs;
-                      default = [ ];
-                      example = lib.literalExpression ''
-                        [
-                          {
-                            name = "docked";
-                            output = [
-                              { search = "n=eDP-1"; enable = true; mode = "2880x1800@120Hz"; position = "0,0"; scale = 2.0; }
-                            ];
-                          }
-                        ]
-                      '';
-                      description = "shikane profiles for this host's monitor layouts. Generate one with `shikanectl export` while the monitors are attached.";
-                    };
-                  };
                   pyprland.enable = mkEnableOption "pyprland scratchpad system";
                 };
 

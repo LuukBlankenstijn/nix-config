@@ -164,7 +164,6 @@ lib.mkIf osConfig.cfg.userConfig.desktop.hyprland.enable {
         "hyprpaper"
         "hyprshell"
         "hypridle"
-        "shikane"
         "cliphist"
         "cliphist-images"
       ]

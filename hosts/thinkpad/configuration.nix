@@ -65,6 +65,7 @@
       desktop = {
         enable = true;
         wallpaper = ../../assets/wallpapers/mountain-sunrise.jpg;
+        displays.enable = true;
         hyprland = {
           enable = true;
           idle.enable = true;
@@ -75,38 +76,6 @@
           paper.enable = true;
           shell.enable = true;
           picker.enable = true;
-          displays = {
-            enable = true;
-            profiles = [
-              {
-                name = "desk-3mon";
-                output = [
-                  {
-                    search = "s=N9LMDW011793";
-                    enable = true;
-                    mode = "preferred";
-                    position = "3307,1662";
-                    scale = 1.25;
-                  }
-                  {
-                    search = "s=0x00016811";
-                    enable = true;
-                    mode = "preferred";
-                    position = "6379,830";
-                    scale = 1.5;
-                    transform = "270";
-                  }
-                  {
-                    search = "n=eDP-1";
-                    enable = true;
-                    mode = "preferred";
-                    position = "3898,3390";
-                    scale = 2.0;
-                  }
-                ];
-              }
-            ];
-          };
           pyprland.enable = true;
         };
 
