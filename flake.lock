@@ -7,16 +7,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796391451,
-        "narHash": "sha256-/UFuVEKTDFI2bpBEtQncFV/qzbLRAX4Ar4JXJV7KldY=",
+        "lastModified": 1797024261,
+        "narHash": "sha256-31ViniSOxRBzpZVEfyAwQDU1a7/Jy4eV1dEKn1m0+m4=",
         "owner": "LuukBlankenstijn",
         "repo": "agent-bridge",
-        "rev": "875d875b49d8b24e466b9fdda86e8c5433285413",
+        "rev": "1e2939e819cf3a7c8f45109db091eeebe67d2c5e",
         "type": "github"
       },
       "original": {
         "owner": "LuukBlankenstijn",
-        "ref": "v0.7.2",
         "repo": "agent-bridge",
         "type": "github"
       }
@@ -433,11 +432,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796984750,
-        "narHash": "sha256-aF5v6+4H0Fw/PJuOUy60psaNI12dg4PoFj5A2mSsUiQ=",
+        "lastModified": 1797099236,
+        "narHash": "sha256-OjBzp+vyPzeCt+l5+IjcADzINUFR5H2bXen0Yr7Nakg=",
         "owner": "LuukBlankenstijn",
         "repo": "memo",
-        "rev": "1899556b42116aad2274b12a1141e3730ba6b535",
+        "rev": "bd5718ae64928c3de412228d5595b45a76b7521f",
         "type": "github"
       },
       "original": {
