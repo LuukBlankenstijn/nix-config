@@ -15,7 +15,7 @@ let
     src = pkgs.fetchurl {
       name = "omp-linux-x64-${finalAttrs.version}";
       url = "https://github.com/can1357/oh-my-pi/releases/download/v${finalAttrs.version}/omp-linux-x64";
-      hash = "sha256-TdCplgbevbDMO/N0WD72hyFs+XeDfQbG08yZjOVQ+fY=";
+      hash = "sha256-zhhM7VrzhILSC+euXavoCA7xdeMMG+/nzWZniHvSVaM=";
     };
 
     dontUnpack = true;
