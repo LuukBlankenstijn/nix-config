@@ -154,6 +154,7 @@
         remmina
         bitwarden-desktop
         mattermost-desktop
+        zmx
         (callPackage ../../pkgs/elegoo-slicer.nix { })
       ];
 

@@ -175,6 +175,7 @@
         claude-code
         eduvpn-client
         remmina
+        zmx
       ];
 
       extraGroups = [ "dialout" ];
