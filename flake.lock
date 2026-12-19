@@ -140,6 +140,21 @@
         "type": "github"
       }
     },
+    "crane_3": {
+      "locked": {
+        "lastModified": 1792350552,
+        "narHash": "sha256-292lvpvxTGKryKxh3/3tcIVi85CwYGdl4oOi113Sob8=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "e675a36b7377bebe41d548388a2501cbb16d380d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -622,6 +637,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_10": {
+      "locked": {
+        "lastModified": 1793110635,
+        "narHash": "sha256-dhoW6VgFWlaodSY5jrBn+CF2FLmaUvDVgM7+C7T2+NM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "31ecbaca1bdefa45dffc409f0250bd8039ea0010",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1768564909,
@@ -894,6 +925,7 @@
         "pi": "pi",
         "sops-nix": "sops-nix",
         "ssh-keys": "ssh-keys",
+        "tunnelrs": "tunnelrs",
         "winapps": "winapps",
         "zen-browser": "zen-browser"
       }
@@ -932,6 +964,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "4740c1e9f7ac4f135d7944780e1e891f5605a9cd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_3": {
+      "inputs": {
+        "nixpkgs": [
+          "tunnelrs",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793174968,
+        "narHash": "sha256-u5nUf4cewaT36iIzG1s/VECktqUMiZaGF5BsgervsvQ=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "19ecdd08213836b36c4296a3a4f4af5a3d5308db",
         "type": "github"
       },
       "original": {
@@ -1093,6 +1146,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "tunnelrs": {
+      "inputs": {
+        "crane": "crane_3",
+        "nixpkgs": "nixpkgs_10",
+        "rust-overlay": "rust-overlay_3"
+      },
+      "locked": {
+        "lastModified": 1797695380,
+        "narHash": "sha256-nRksVvfspGhlwupov0qw9l+1BlylOtJ7ulTp2scU3uk=",
+        "owner": "LuukBlankenstijn",
+        "repo": "tunnelrs",
+        "rev": "9d0a0dffeedb1d645b5283ab3e4c1688b953d6ef",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LuukBlankenstijn",
+        "repo": "tunnelrs",
         "type": "github"
       }
     },

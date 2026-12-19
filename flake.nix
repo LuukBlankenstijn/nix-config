@@ -103,6 +103,8 @@
       url = "github:LuukBlankenstijn/memo";
       inputs.home-manager.follows = "home-manager";
     };
+
+    tunnelrs.url = "github:LuukBlankenstijn/tunnelrs";
   };
 
   outputs =

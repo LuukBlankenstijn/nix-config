@@ -13,5 +13,6 @@
     ./pi.nix
     ./opencode.nix
     ./memo.nix
+    ./tunnelrs-ctl.nix
   ];
 }

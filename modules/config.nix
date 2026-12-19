@@ -534,6 +534,7 @@ in
               pi.enable = mkEnableOption "pi (terminal coding agent)";
               opencode.enable = mkEnableOption "OpenCode (terminal coding agent)";
               memo.enable = mkEnableOption "memo (todos and notes synced through Syncthing, authenticated with cfg.deviceCert)";
+              tunnelrs-ctl.enable = mkEnableOption "tunnelrs-ctl (admin CLI for the tunnelrs server)";
               shell.enable = mkEnableOption "zsh shell configuration";
               clipboard = {
                 enable = mkEnableOption "clipboard tools (wl-clipboard, xclip, osc52)";

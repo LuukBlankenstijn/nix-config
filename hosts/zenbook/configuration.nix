@@ -134,6 +134,7 @@
       pi.enable = true;
       opencode.enable = true;
       memo.enable = true;
+      tunnelrs-ctl.enable = true;
       shell.enable = true;
       clipboard = {
         enable = true;
