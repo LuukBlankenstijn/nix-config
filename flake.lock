@@ -1156,11 +1156,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1797695380,
-        "narHash": "sha256-nRksVvfspGhlwupov0qw9l+1BlylOtJ7ulTp2scU3uk=",
+        "lastModified": 1797698999,
+        "narHash": "sha256-hNsl0Bz3mm51N5RUctiekeebhkyIMKlQHL8OhpOvKkg=",
         "owner": "LuukBlankenstijn",
         "repo": "tunnelrs",
-        "rev": "9d0a0dffeedb1d645b5283ab3e4c1688b953d6ef",
+        "rev": "45c5727967eb238ffa97fd4ab9b6ab4033d81a78",
         "type": "github"
       },
       "original": {
