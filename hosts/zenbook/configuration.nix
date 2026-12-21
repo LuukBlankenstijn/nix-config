@@ -164,6 +164,7 @@
       gewis.enable = true;
     };
   };
+  services.udev.packages = [ pkgs.picotool ];
   boot = {
     loader = {
       efi = {
