@@ -6,7 +6,13 @@
 }:
 lib.mkMerge [
   (lib.mkIf config.cfg.virtualisation.docker.enable {
-    virtualisation.docker.enable = true;
+    virtualisation.docker = {
+      enable = true;
+      daemon.settings = {
+        ip = "127.0.0.1";
+        default-network-opts.bridge."com.docker.network.bridge.host_binding_ipv4" = "127.0.0.1";
+      };
+    };
 
     environment.persistence."/persist" = lib.mkIf config.cfg.impermanence.enable {
       directories = [
